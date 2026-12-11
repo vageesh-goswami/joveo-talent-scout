@@ -1,7 +1,7 @@
 import re
 from html import unescape
 from math import isfinite
-from urllib.parse import urlsplit
+from urllib.parse import unquote_plus, urlsplit
 
 import httpx
 from pydantic import ValidationError
@@ -33,6 +33,21 @@ def amount(value: object) -> float | None:
     return number if isfinite(number) and 0 < number < 1e12 else None
 
 
+def public_listing_url(value: object) -> str:
+    try:
+        parsed = urlsplit(text(value))
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.username:
+            return ""
+    except ValueError:
+        return ""
+    # Adzuna can put the caller's application ID inside utm_source.
+    query = "&".join(
+        part for part in parsed.query.split("&")
+        if unquote_plus(part.partition("=")[0]).casefold() not in {"utm_source", "app_id", "app_key"}
+    )
+    return parsed._replace(query=query).geturl()
+
+
 def posting_from_ad(ad: dict, country: str) -> Posting:
     description = text(ad.get("description"))[:1500]
     low, high = amount(ad.get("salary_min")), amount(ad.get("salary_max"))
@@ -56,18 +71,11 @@ def posting_from_ad(ad: dict, country: str) -> Posting:
                 amounts = {amount(value.replace(",", "")) for value in explicit.groups()[:2] if value}
                 if amounts == {value for value in (low, high) if value is not None}:
                     period = explicit[3].casefold()
-    url = text(ad.get("redirect_url"))
-    try:
-        parsed_url = urlsplit(url)
-        if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc or parsed_url.username:
-            url = ""
-    except ValueError:
-        url = ""
     return Posting(
         id=str(ad.get("id") or "")[:100], title=text(ad.get("title"))[:200],
         employer=text(mapping(ad.get("company")).get("display_name"))[:150],
         location=text(mapping(ad.get("location")).get("display_name"))[:150],
-        description=description, url=url, created=text(ad.get("created")),
+        description=description, url=public_listing_url(ad.get("redirect_url")), created=text(ad.get("created")),
         salary_min=low, salary_max=high,
         salary_predicted=str(ad.get("salary_is_predicted")).casefold() not in {"0", "false"},
         currency=text(ad.get("salary_currency")).upper() or COUNTRY_CURRENCY[country],

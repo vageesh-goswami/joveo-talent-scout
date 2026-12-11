@@ -1,0 +1,967 @@
+{
+  "role": "Mechanical Engineer",
+  "location": "Austin, Texas",
+  "summary": "Mechanical Engineer in Austin, Texas returned 48 relevant postings in the collected sample. 48 dated ads were recent, and the hiring outlook is competitive.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "finding": "Found 48 unique relevant ads. 48 of 48 dated ads were posted in the last 30 days. The most frequent advertiser was Acutronic (4).",
+      "confidence": "High",
+      "posting_count": 48,
+      "evidence_ids": [
+        "5967582691",
+        "5998759654",
+        "6000027011",
+        "5989973523",
+        "6000037443",
+        "6000025286",
+        "6000047425",
+        "5979574805",
+        "5961576810",
+        "5979497520",
+        "5963234510",
+        "5987485892",
+        "5963051178",
+        "5961882629",
+        "5989981158",
+        "5986751182",
+        "5972188394",
+        "5970548123",
+        "5964399746",
+        "5972729791",
+        "5965555201",
+        "5995393791",
+        "5974989435",
+        "5994906222",
+        "5961466820",
+        "5994797018",
+        "5970373175",
+        "5999917466",
+        "5990464048",
+        "5992798502",
+        "5977982748",
+        "5992121415",
+        "5974834886",
+        "5971314017",
+        "5987316729",
+        "5998959377",
+        "5991786277",
+        "5991786276",
+        "5991327569",
+        "5991080420",
+        "5995738521",
+        "5990603648",
+        "5963077709",
+        "5962493034",
+        "5992461346",
+        "5961417306",
+        "5998477879",
+        "5964302860"
+      ]
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "15 of 48 relevant ads disclosed pay (31%). Among 15 comparable ads, median pay was USD 119,998 per year. The middle 50% was 75,000 to 159,125.",
+      "confidence": "Medium",
+      "posting_count": 15,
+      "evidence_ids": [
+        "5967582691",
+        "5998759654",
+        "6000027011",
+        "6000037443",
+        "6000025286",
+        "6000047425",
+        "5987485892",
+        "5992798502",
+        "5992121415",
+        "5974834886",
+        "5971314017",
+        "5991786277",
+        "5991786276",
+        "5992461346",
+        "5961417306"
+      ]
+    },
+    {
+      "dimension": "Skills",
+      "finding": "mechanical engineer led the observed skills, appearing in 8 of 48 relevant ads.",
+      "confidence": "Low",
+      "posting_count": 8,
+      "evidence_ids": [
+        "5967582691",
+        "5979574805",
+        "5961576810",
+        "5979497520",
+        "5963234510",
+        "5987485892",
+        "5963051178",
+        "5961882629"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Mechanical Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "median": 119998,
+      "p25": 75000,
+      "p75": 159125
+    },
+    "top_skills": [
+      "mechanical engineer",
+      "production support",
+      "qualification testing"
+    ]
+  },
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "48 recent ads indicate some employer demand, with limited visibility into candidate supply."
+  },
+  "run_notes": {
+    "mode": "live",
+    "status": "complete",
+    "as_of": "2026-12-11",
+    "clarification": [
+      {
+        "questions": [
+          "What type of engineering role are you looking for (e.g., software, mechanical, civil, electrical)?",
+          "For Texas, do you want jobs in a specific metro area (e.g., Austin, Dallas, Houston, San Antonio) or statewide?"
+        ],
+        "answer": "Mechanical Engineer, Austin, Texas, USA."
+      }
+    ],
+    "unresolved_questions": [],
+    "plan": {
+      "titles": [
+        "Mechanical Engineer",
+        "Mechanical Design Engineer",
+        "Mechanical Engineering Specialist",
+        "Product Mechanical Engineer",
+        "Mechanical Systems Engineer"
+      ],
+      "location": "Austin, Texas",
+      "country": "us",
+      "days": 30,
+      "target": 60,
+      "minimum": 25
+    },
+    "searches": [
+      {
+        "title": "Mechanical Engineer",
+        "location": "Austin, Texas",
+        "days": 30,
+        "page": 1,
+        "returned": 50,
+        "provider_count": 358,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Engineer",
+        "location": "Austin, Texas",
+        "days": 30,
+        "page": 2,
+        "returned": 50,
+        "provider_count": 358,
+        "warning": ""
+      }
+    ],
+    "broadenings": 0,
+    "unique_postings_reviewed": 100,
+    "relevant_postings": 48,
+    "assumptions": [
+      "User clarified role as Mechanical Engineer and location as Austin, Texas, USA from previous ambiguous 'Engineer, Texas' request.",
+      "Some listings lacked valid model classifications and were excluded.",
+      "Demand counts unique relevant ads in the collected sample. Provider totals are per query and may overlap.",
+      "Advertiser names can include staffing agencies. Job ads provide no direct measure of available candidates.",
+      "Salary uses disclosed comparable pay, taking the midpoint of each range or the single amount shown. Explicit hourly rates annualize at 2,080 hours. No foreign-exchange conversion is applied.",
+      "Skill counts rely on the text present in the available snippets."
+    ]
+  },
+  "top_employers": [
+    {
+      "name": "Acutronic",
+      "count": 4,
+      "evidence_ids": [
+        "5986751182",
+        "5972188394",
+        "5972729791",
+        "5998477879"
+      ]
+    },
+    {
+      "name": "Dynamic Systems",
+      "count": 4,
+      "evidence_ids": [
+        "6000027011",
+        "6000037443",
+        "6000025286",
+        "6000047425"
+      ]
+    },
+    {
+      "name": "Actalent",
+      "count": 3,
+      "evidence_ids": [
+        "5987316729",
+        "5998959377",
+        "5990603648"
+      ]
+    },
+    {
+      "name": "Dell, Inc.",
+      "count": 3,
+      "evidence_ids": [
+        "5992798502",
+        "5991786277",
+        "5991786276"
+      ]
+    },
+    {
+      "name": "Aalo Atomics",
+      "count": 2,
+      "evidence_ids": [
+        "5963077709",
+        "5962493034"
+      ]
+    }
+  ],
+  "top_skills": [
+    {
+      "name": "mechanical engineer",
+      "count": 8,
+      "evidence_ids": [
+        "5967582691",
+        "5979574805",
+        "5961576810",
+        "5979497520",
+        "5963234510",
+        "5987485892",
+        "5963051178",
+        "5961882629"
+      ]
+    },
+    {
+      "name": "production support",
+      "count": 4,
+      "evidence_ids": [
+        "5986751182",
+        "5972188394",
+        "5972729791",
+        "5998477879"
+      ]
+    },
+    {
+      "name": "qualification testing",
+      "count": 4,
+      "evidence_ids": [
+        "5986751182",
+        "5972188394",
+        "5972729791",
+        "5998477879"
+      ]
+    },
+    {
+      "name": "engineering calculations",
+      "count": 3,
+      "evidence_ids": [
+        "6000027011",
+        "6000037443",
+        "6000047425"
+      ]
+    },
+    {
+      "name": "hvac",
+      "count": 3,
+      "evidence_ids": [
+        "6000027011",
+        "6000025286",
+        "6000047425"
+      ]
+    }
+  ],
+  "recent_30_days": 48,
+  "date_known_count": 48,
+  "pay_disclosure_rate": 0.3125,
+  "evidence": [
+    {
+      "id": "5967582691",
+      "title": "Mechanical Engineer",
+      "employer": "Jobot",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-16T03:25:30Z",
+      "url": "https://www.adzuna.com/land/ad/5967582691?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=18CBBA1BDA2D2E64BA35627AF4955489C837B12A",
+      "skills": [
+        "hvac/mep",
+        "mechanical engineer"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 127500.0
+    },
+    {
+      "id": "5998759654",
+      "title": "Mechanical Engineer",
+      "employer": "Collabera",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-10T19:51:33Z",
+      "url": "https://www.adzuna.com/details/5998759654?utm_medium=api",
+      "skills": [
+        "basis of design",
+        "bill of materials (bom)",
+        "mechanical system engineering design",
+        "sequence of operation"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 119998.0
+    },
+    {
+      "id": "6000027011",
+      "title": "Associate Principal Mechanical Engineer",
+      "employer": "Dynamic Systems",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-11T13:13:55Z",
+      "url": "https://www.adzuna.com/land/ad/6000027011?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=D7443B06C62D73B405A2B244B748F94EE4D7E746",
+      "skills": [
+        "associate principal mechanical engineer",
+        "conceptual design",
+        "construction site inspections",
+        "engineering calculations",
+        "fire protection",
+        "hvac",
+        "mechanical",
+        "plumbing"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 152500.0
+    },
+    {
+      "id": "5989973523",
+      "title": "Mechanical Engineer",
+      "employer": "Collabera LLC",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-04T15:16:15Z",
+      "url": "https://www.adzuna.com/land/ad/5989973523?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=9E50B8CFA5D9CE6128EF9D9F584BDCDEDA5FAD92",
+      "skills": [
+        "basis of design",
+        "bill of materials (bom)",
+        "mechanical system engineering design",
+        "sequence of operation"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "6000037443",
+      "title": "Mechanical Design Engineer I",
+      "employer": "Dynamic Systems",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-11T13:39:26Z",
+      "url": "https://www.adzuna.com/land/ad/6000037443?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=24901CDD0C04F4D6BD80CCD2044E877CBA6EE975",
+      "skills": [
+        "code compliance",
+        "design layouts",
+        "engineering calculations",
+        "equipment selection and sizing calculations",
+        "equipment sizing",
+        "heating and cooling load calculations",
+        "mechanical design engineer i",
+        "qa/qc"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 75000.0
+    },
+    {
+      "id": "6000025286",
+      "title": "Mechanical Design Engineer I",
+      "employer": "Dynamic Systems",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-11T13:11:29Z",
+      "url": "https://www.adzuna.com/land/ad/6000025286?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=29E54005A1E2BCDDCB4B4C088B1E168F6D14EB56",
+      "skills": [
+        "calculations",
+        "construction documents",
+        "design coordination",
+        "hvac",
+        "layouts",
+        "mechanical design engineer i",
+        "piping design",
+        "plumbing",
+        "redlines",
+        "site inspections"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 75000.0
+    },
+    {
+      "id": "6000047425",
+      "title": "Mechanical Design Engineer II",
+      "employer": "Dynamic Systems",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-11T14:04:34Z",
+      "url": "https://www.adzuna.com/land/ad/6000047425?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=7FE8CEF65EF0D810D070CE4B991A0A020945E1B9",
+      "skills": [
+        "engineering calculations",
+        "fabrication",
+        "hvac",
+        "mechanical design engineer ii",
+        "piping systems",
+        "plumbing",
+        "proposals",
+        "site inspections"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 115000.0
+    },
+    {
+      "id": "5979574805",
+      "title": "Mechanical Engineer",
+      "employer": "Roosevelt Talent",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-26T07:08:43Z",
+      "url": "https://www.adzuna.com/details/5979574805?utm_medium=api",
+      "skills": [
+        "mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5961576810",
+      "title": "Mechanical Engineer",
+      "employer": "Resurgent Industries",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-11T07:31:15Z",
+      "url": "https://www.adzuna.com/details/5961576810?utm_medium=api",
+      "skills": [
+        "automation",
+        "intelligent machinery",
+        "mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5979497520",
+      "title": "Mechanical Engineer",
+      "employer": "Stantec",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-26T06:19:28Z",
+      "url": "https://www.adzuna.com/details/5979497520?utm_medium=api",
+      "skills": [
+        "mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5963234510",
+      "title": "Mechanical Engineer",
+      "employer": "Harmattan AI",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-12T09:15:45Z",
+      "url": "https://www.adzuna.com/details/5963234510?utm_medium=api",
+      "skills": [
+        "mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5987485892",
+      "title": "Mechanical Engineer",
+      "employer": "Veralto",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-03T02:43:33Z",
+      "url": "https://www.adzuna.com/details/5987485892?utm_medium=api",
+      "skills": [
+        "mechanical engineer"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 61500.0
+    },
+    {
+      "id": "5963051178",
+      "title": "Mechanical Engineer",
+      "employer": "Emerson",
+      "location": "Balcones, Travis County",
+      "posted": "2026-11-12T07:10:22Z",
+      "url": "https://www.adzuna.com/details/5963051178?utm_medium=api",
+      "skills": [
+        "electronics packaging technology",
+        "mechanical design",
+        "mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5961882629",
+      "title": "Mechanical Engineer",
+      "employer": "Emerson",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-11-11T11:45:12Z",
+      "url": "https://www.adzuna.com/details/5961882629?utm_medium=api",
+      "skills": [
+        "electronics packaging technology",
+        "mechanical design",
+        "mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5989981158",
+      "title": "Mechanical Design Engineer",
+      "employer": "Teachercool",
+      "location": "Bee Cave, Travis County",
+      "posted": "2026-12-04T15:19:08Z",
+      "url": "https://www.adzuna.com/land/ad/5989981158?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=FEE9DD9F73478CE396BB8289CA57A115EE6A4780",
+      "skills": [
+        "3d cad design",
+        "mechanical design engineer",
+        "mechanical drawings",
+        "precision dimensioning & tolerancing",
+        "prototype development",
+        "SolidWorks"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5986751182",
+      "title": "Mechanical Engineer II",
+      "employer": "Acutronic",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-02T16:47:34Z",
+      "url": "https://www.adzuna.com/details/5986751182?utm_medium=api",
+      "skills": [
+        "mechanical engineer ii",
+        "new product introduction (npi)",
+        "production support",
+        "qualification testing"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5972188394",
+      "title": "Mechanical Engineer III",
+      "employer": "Acutronic",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-19T18:25:07Z",
+      "url": "https://www.adzuna.com/details/5972188394?utm_medium=api",
+      "skills": [
+        "mechanical engineer iii",
+        "new product introduction (npi)",
+        "production support",
+        "qualification testing"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5970548123",
+      "title": "Sr. Mechanical Engineer",
+      "employer": "ManpowerGroup",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-11-18T11:54:08Z",
+      "url": "https://www.adzuna.com/details/5970548123?utm_medium=api",
+      "skills": [
+        "mechanical system design",
+        "sr. mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5964399746",
+      "title": "Senior Mechanical Engineer",
+      "employer": "CesiumAstro",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-13T06:12:47Z",
+      "url": "https://www.adzuna.com/details/5964399746?utm_medium=api",
+      "skills": [
+        "senior mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5972729791",
+      "title": "Mechanical Engineer II",
+      "employer": "Acutronic",
+      "location": "Sprinkle, Travis County",
+      "posted": "2026-11-20T05:01:06Z",
+      "url": "https://www.adzuna.com/details/5972729791?utm_medium=api",
+      "skills": [
+        "mechanical engineer ii",
+        "new product introduction (npi)",
+        "production support",
+        "qualification testing"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5965555201",
+      "title": "Senior Mechanical Engineer",
+      "employer": "Stantec",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-14T04:00:02Z",
+      "url": "https://www.adzuna.com/details/5965555201?utm_medium=api",
+      "skills": [
+        "senior mechanical engineer"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5995393791",
+      "title": "Plastic Mechanical Engineer (DfM)",
+      "employer": "SFE",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-08T23:05:31Z",
+      "url": "https://www.adzuna.com/details/5995393791?utm_medium=api",
+      "skills": [
+        "design for manufacturability",
+        "FEA",
+        "plastic mechanical engineer (dfm)",
+        "thermomechanical requirements"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5974989435",
+      "title": "Staff Mechanical Engineer – Torso",
+      "employer": "Apptronik",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-22T07:06:08Z",
+      "url": "https://www.adzuna.com/land/ad/5974989435?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=D39F23F5EAEFE802C302EC0F7993935176DE147E",
+      "skills": [
+        "staff mechanical engineer – torso"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5994906222",
+      "title": "Mechanical Engineer, Vehicle Accident Reconstruction",
+      "employer": "Rimkus",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-08T13:53:51Z",
+      "url": "https://www.adzuna.com/details/5994906222?utm_medium=api",
+      "skills": [
+        "lamps",
+        "mechanical engineer, vehicle accident reconstruction",
+        "reaction times",
+        "roadway drag factors",
+        "speeds",
+        "time-distance relationships",
+        "tires",
+        "vehicular accidents"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5961466820",
+      "title": "Mechanical Engineer (Entry-Level / Intern)",
+      "employer": "Resurgent Industries",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-11T04:52:27Z",
+      "url": "https://www.adzuna.com/details/5961466820?utm_medium=api",
+      "skills": [
+        "automation",
+        "intelligent machinery",
+        "mechanical engineer (entry-level / intern)"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5994797018",
+      "title": "Project Mechanical Engineer - Healthcare Buildings",
+      "employer": "Olsson",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-12-08T11:48:47Z",
+      "url": "https://www.adzuna.com/details/5994797018?utm_medium=api",
+      "skills": [],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5970373175",
+      "title": "Mechanical Engineering Internship (Summer 2027)",
+      "employer": "The American Housing Corporation",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-18T09:01:44Z",
+      "url": "https://www.adzuna.com/details/5970373175?utm_medium=api",
+      "skills": [],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5999917466",
+      "title": "Senior Data Center Mechanical Engineer",
+      "employer": "Google",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-12-11T11:50:22Z",
+      "url": "https://www.adzuna.com/details/5999917466?utm_medium=api",
+      "skills": [],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5990464048",
+      "title": "Senior Mechanical Engineer – Actuation (2nd)",
+      "employer": "Aeon",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-04T23:19:41Z",
+      "url": "https://www.adzuna.com/details/5990464048?utm_medium=api",
+      "skills": [],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5992798502",
+      "title": "Principal Mechanical Engineer (Product Design & Integration)",
+      "employer": "Dell, Inc.",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-06T20:16:10Z",
+      "url": "https://www.adzuna.com/details/5992798502?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 199875.0
+    },
+    {
+      "id": "5977982748",
+      "title": "Mechanical Engineering Spring Intern (Austin, TX)",
+      "employer": "Exowatt",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-25T01:33:44Z",
+      "url": "https://www.adzuna.com/details/5977982748?utm_medium=api",
+      "skills": [],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5992121415",
+      "title": "Staff Mechanical Engineer - Custom Manufacturing Equipment",
+      "employer": "HFBAC",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-06T03:09:46Z",
+      "url": "https://www.adzuna.com/details/5992121415?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 167500.0
+    },
+    {
+      "id": "5974834886",
+      "title": "Mechanical Engineering Intern (Available Summer 2027)",
+      "employer": "Arup",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-22T02:58:12Z",
+      "url": "https://www.adzuna.com/details/5974834886?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 61880.0
+    },
+    {
+      "id": "5971314017",
+      "title": "Senior Mechanical Design Engineer, Mechanisms",
+      "employer": "9 Mothers",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-19T03:01:34Z",
+      "url": "https://www.adzuna.com/details/5971314017?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 182500.0
+    },
+    {
+      "id": "5987316729",
+      "title": "Mechanical Design Engineer",
+      "employer": "Actalent",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-03T00:57:36Z",
+      "url": "https://www.adzuna.com/details/5987316729?utm_medium=api",
+      "skills": [
+        "creo",
+        "parametric 3d models",
+        "siemens nx",
+        "tolerance analysis"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5998959377",
+      "title": "Mechanical Process Engineer",
+      "employer": "Actalent",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-10T23:18:30Z",
+      "url": "https://www.adzuna.com/details/5998959377?utm_medium=api",
+      "skills": [
+        "piping and instrumentation diagrams (p&ids)",
+        "process calculations",
+        "process flow diagrams (pfds)"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5991786277",
+      "title": "Mechanical Principal Engineer",
+      "employer": "Dell, Inc.",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-05T20:15:40Z",
+      "url": "https://www.adzuna.com/details/5991786277?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 165750.0
+    },
+    {
+      "id": "5991786276",
+      "title": "Mechanical Senior Engineer",
+      "employer": "Dell, Inc.",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-05T20:15:40Z",
+      "url": "https://www.adzuna.com/details/5991786276?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 133575.0
+    },
+    {
+      "id": "5991327569",
+      "title": "Mechanical Design Engineer",
+      "employer": "Insight Global",
+      "location": "Tarrytown, Travis County",
+      "posted": "2026-12-05T11:47:35Z",
+      "url": "https://www.adzuna.com/details/5991327569?utm_medium=api",
+      "skills": [
+        "3d modeling",
+        "simulation"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5991080420",
+      "title": "Staff Mechanical Engineer - Robot Hand Structures Tech Lead",
+      "employer": "Apptronik",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-05T07:53:12Z",
+      "url": "https://www.adzuna.com/land/ad/5991080420?se=RB97zZf18RGdDZVReu9G_w&utm_medium=api&v=795DA939AEA28E6EC61F645F8ADC4E9BEFEB6C0D",
+      "skills": [],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5995738521",
+      "title": "Senior Mechanical Engineer – Structural Analysis (Fans & Rotating Equipment)",
+      "employer": "Infinitum",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-09T03:12:13Z",
+      "url": "https://www.adzuna.com/details/5995738521?utm_medium=api",
+      "skills": [
+        "structural analysis"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5990603648",
+      "title": "Sr Mechanical Process Engineer",
+      "employer": "Actalent",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-12-05T01:04:28Z",
+      "url": "https://www.adzuna.com/details/5990603648?utm_medium=api",
+      "skills": [
+        "detailed engineering calculations",
+        "equipment selection",
+        "process engineering"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5963077709",
+      "title": "Senior Mechanical Design Engineer",
+      "employer": "Aalo Atomics",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-12T07:51:06Z",
+      "url": "https://www.adzuna.com/details/5963077709?utm_medium=api",
+      "skills": [
+        "analysis",
+        "detailed design"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5962493034",
+      "title": "Senior Mechanical Design Engineer",
+      "employer": "Aalo Atomics",
+      "location": "Travis Heights, Travis County",
+      "posted": "2026-11-11T23:11:05Z",
+      "url": "https://www.adzuna.com/details/5962493034?utm_medium=api",
+      "skills": [],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5992461346",
+      "title": "Mechanical Install Engineer - EUV",
+      "employer": "ASML",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-06T09:12:55Z",
+      "url": "https://www.adzuna.com/details/5992461346?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 71760.0
+    },
+    {
+      "id": "5961417306",
+      "title": "Lead Mechanical Design Engineer",
+      "employer": "Fathom5",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-11T04:05:52Z",
+      "url": "https://www.adzuna.com/details/5961417306?utm_medium=api",
+      "skills": [],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 115000.0
+    },
+    {
+      "id": "5998477879",
+      "title": "Systems and Mechanical Design Engineer II",
+      "employer": "Acutronic",
+      "location": "Austin, Travis County",
+      "posted": "2026-12-10T17:12:24Z",
+      "url": "https://www.adzuna.com/details/5998477879?utm_medium=api",
+      "skills": [
+        "new product introduction",
+        "production support",
+        "qualification testing",
+        "turbomachinery"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "5964302860",
+      "title": "Senior Mechanical Design Engineer - Robotics & Automation",
+      "employer": "Valstad",
+      "location": "Austin, Travis County",
+      "posted": "2026-11-13T04:24:56Z",
+      "url": "https://www.adzuna.com/details/5964302860?utm_medium=api",
+      "skills": [
+        "ai",
+        "industrial robotics",
+        "sensing",
+        "welding"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    }
+  ]
+}

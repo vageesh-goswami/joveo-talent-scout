@@ -22,13 +22,15 @@ To open the web form, run `python -m streamlit run app.py`. Choose **Offline dem
 
 Copy `.env.example` to `.env`. Fill in an OpenAI API key, an Adzuna app ID and an Adzuna app key. `OPENAI_MODEL` defaults to `gpt-4.1-mini`. Use a model that supports tool calling and structured outputs. The local environment file is ignored by Git.
 
+For the NVIDIA-hosted configuration, set `OPENAI_API_BASE=https://integrate.api.nvidia.com/v1`, set `OPENAI_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b`, and put your NVIDIA API key in `OPENAI_API_KEY`. Both configurations use the same Adzuna credentials.
+
 ```powershell
 Copy-Item .env.example .env
 python -m scout "Data Analyst, Bangalore" --out output/live-clear
 python -m scout "Engineer, Texas" --out output/live-ambiguous
 ```
 
-The live path sends the hiring request and retrieved snippets to the configured OpenAI model. Adzuna details are documented in its [search reference](https://developer.adzuna.com/docs/search) and [terms of service](https://developer.adzuna.com/docs/terms_of_service). Check the source terms before publishing listing data or using the app commercially.
+The live path sends the hiring request and retrieved snippets to the configured model provider. Adzuna details are documented in its [search reference](https://developer.adzuna.com/docs/search) and [terms of service](https://developer.adzuna.com/docs/terms_of_service). Check the source terms before publishing listing data or using the app commercially.
 
 ## Workflow
 
@@ -56,7 +58,7 @@ Confidence uses the number of observations behind each finding and coverage wher
 - Pay excludes predicted amounts, ambiguous pay periods and other currencies. Hourly pay uses 2,080 hours per year. Single amounts are treated as point observations. Unlabeled provider amounts of at least 1,000 are treated as annual when the snippet gives no conflicting period. The comparison may miss legitimate ranges or retain some misclassified amounts.
 - The hiring outlook is a heuristic about posting activity. It has no applicant supply, time-to-fill or applicant conversion data. Competitive is the default when the evidence is inconclusive.
 - The in-memory checkpointer holds each run for the life of its process. The web form starts a new session after a restart or page reload.
-- The checked-in examples use synthetic data. Run both examples with live credentials before submitting them as evidence of real API behavior.
+- Two live examples use NVIDIA Nemotron and Adzuna. The [Bengaluru analyst brief](samples/live/clear/brief.md) proceeded directly to search. The [Austin engineering brief](samples/live/ambiguous/brief.md) resumed after one clarification. Their JSON exports contain the query logs and listing IDs. Both runs excluded listings that lacked a valid model classification.
 
 See the [architecture write-up](WRITEUP.md) and [walkthrough script](DEMO.md).
 

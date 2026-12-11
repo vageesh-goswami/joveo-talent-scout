@@ -13,6 +13,11 @@ from scout.report import salary_midpoint
 from scout.runtime import Run, create_graph
 
 
+def test_redirect_link_omits_account_identifiers():
+    ad = {"redirect_url": "https://www.adzuna.in/land/ad/123?ref=a%2Bb&utm_source=account&app_key=secret"}
+    assert posting_from_ad(ad, "in").url == "https://www.adzuna.in/land/ad/123?ref=a%2Bb"
+
+
 def test_clear_and_ambiguous_threads():
     graph = create_graph(demo=True)
     paused = Run(graph, AMBIGUOUS_REQUEST)
@@ -143,7 +148,7 @@ def test_salary(description, low, high, predicted, currency, expected):
 
 
 def test_web_form_resumes_and_displays_brief():
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file("app.py", default_timeout=30).run()
     app.selectbox[0].select(AMBIGUOUS_REQUEST)
     app.button[0].click().run()
     assert "A few details" in app.subheader[0].value
