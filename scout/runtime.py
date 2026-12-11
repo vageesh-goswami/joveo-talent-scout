@@ -25,10 +25,15 @@ def create_graph(demo: bool):
 
 
 class Run:
-    def __init__(self, graph, request: str):
+    def __init__(self, graph, request: str, *, restored: dict | None = None, thread_id: str | None = None):
         self.graph = graph
-        self.config = {"configurable": {"thread_id": str(uuid4())}, "max_concurrency": 3, "recursion_limit": 50}
-        self.result = graph.invoke({"request": request.strip()[:2000]}, self.config)
+        self.config = {"configurable": {"thread_id": thread_id or str(uuid4())}, "max_concurrency": 3, "recursion_limit": 50}
+        if restored is None:
+            self.result = graph.invoke({"request": request.strip()[:2000]}, self.config)
+        else:
+            # Restore the completed node before the interrupt, even on a fresh server instance.
+            graph.update_state(self.config, restored, as_node="plan" if restored.get("plan") else "intake")
+            self.result = graph.invoke(None, self.config)
 
     @property
     def questions(self) -> list[str]:

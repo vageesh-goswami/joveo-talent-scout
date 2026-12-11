@@ -1,90 +1,129 @@
-import streamlit as st
-from pydantic import ValidationError
+"""HTTP interface to the scout graph. Start with python -m uvicorn app:app."""
 
-from scout.demo import AMBIGUOUS_REQUEST, CLEAR_REQUEST, DEMO_ANSWER
+import os
+import secrets
+from pathlib import Path
+from typing import Literal
+from uuid import UUID
+
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from itsdangerous import BadData, URLSafeTimedSerializer
+from pydantic import BaseModel, Field
+
+from scout.models import Intake, MarketBrief, Plan, QuestionAnswer
 from scout.report import markdown
 from scout.runtime import Run, create_graph
 
 
-st.set_page_config(page_title="Talent Market Scout", page_icon=":material/travel_explore:", layout="centered")
-st.title("Talent Market Scout")
-st.caption("Research job demand, salary and skills for a role and location.")
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
+Mode = Literal["demo", "live"]
+signer = URLSafeTimedSerializer(os.getenv("SCOUT_SESSION_SECRET") or secrets.token_hex(32), salt="scout-run-v1")
+app = FastAPI(title="Talent Market Scout", docs_url=None, redoc_url=None)
+app.mount("/assets", StaticFiles(directory=ROOT / "web"), name="assets")
 
-def start_run(demo: bool):
-    request = st.session_state.hiring_request.strip()
-    if not request:
-        st.session_state.error = "Enter a role and location."
-        return
+
+class RequestForm(BaseModel):
+    request: str = Field(min_length=1, max_length=2000)
+    mode: Mode = "demo"
+
+
+class PausedRun(BaseModel):
+    thread: UUID
+    mode: Mode
+    request: str
+    as_of: str
+    intake: Intake
+    clarification: list[QuestionAnswer]
+    plan: Plan | None
+    warnings: list[str]
+
+
+class AnswerForm(BaseModel):
+    token: str = Field(max_length=50000)
+    answer: str = Field(min_length=1, max_length=2000)
+
+
+class ApprovalForm(BaseModel):
+    token: str = Field(max_length=50000)
+    plan: Plan
+
+
+def graph_for(mode: Mode):
     try:
-        with st.spinner("Preparing your request...", show_time=True):
-            st.session_state.run = Run(create_graph(demo), request)
-            st.session_state.demo = demo
-    except ValueError as error:
-        st.session_state.error = str(error)
+        return create_graph(mode == "demo")
+    except ValueError:
+        raise HTTPException(503, "Live research is unavailable until the server credentials are configured.") from None
 
 
-def clarify_run():
-    answer = st.session_state.clarification_answer.strip()
-    if not answer:
-        st.session_state.error = "Enter an answer to continue."
-        return
-    with st.spinner("Preparing your search plan...", show_time=True):
-        st.session_state.run.resume(answer)
+def present(run: Run, mode: Mode) -> dict:
+    plan = run.proposed_plan
+    if not run.questions and not plan:
+        return {"stage": "brief", "brief": run.brief.model_dump(), "markdown": markdown(run.brief)}
+    state = run.result
+    snapshot = PausedRun(
+        thread=run.config["configurable"]["thread_id"], mode=mode,
+        request=state["request"], as_of=state["as_of"], intake=state["intake"],
+        clarification=state.get("clarification", []), plan=plan, warnings=state.get("warnings", []),
+    )
+    return {"stage": "plan" if plan else "clarify", "token": signer.dumps(snapshot.model_dump(mode="json")),
+            "questions": run.questions, "plan": plan.model_dump() if plan else None}
 
 
-def approve_run():
-    fields = st.session_state
-    edits = {
-        "titles": [line.strip() for line in fields.plan_titles.splitlines() if line.strip()],
-        "location": fields.plan_location, "days": fields.plan_days,
-        "target": fields.plan_target, "minimum": fields.plan_minimum,
-    }
+def restore(token: str, expected: str):
     try:
-        with st.spinner("Fetching and analyzing job postings...", show_time=True):
-            fields.run.approve(edits)
-    except ValidationError as error:
-        fields.error = " ".join(item["msg"] for item in error.errors(include_input=False))
+        snapshot = PausedRun.model_validate(signer.loads(token, max_age=24 * 3600))
+    except (BadData, ValueError):
+        raise HTTPException(409, "This review session has expired. Start a new brief.") from None
+    if bool(snapshot.plan) != (expected == "plan"):
+        raise HTTPException(409, "This action belongs to a different review step.")
+    state = {"request": snapshot.request, "as_of": snapshot.as_of, "intake": snapshot.intake,
+             "clarification": snapshot.clarification, "warnings": snapshot.warnings}
+    if snapshot.plan:
+        state.update(plan=snapshot.plan, broadenings=0)
+    run = Run(graph_for(snapshot.mode), snapshot.request, restored=state, thread_id=str(snapshot.thread))
+    return run, snapshot.mode
 
 
-if error := st.session_state.pop("error", None):
-    st.error(error)
-if "run" not in st.session_state:
-    demo = st.radio("Data source", ["Offline demo", "Live Adzuna"], horizontal=True) == "Offline demo"
-    with st.form("start"):
-        if demo:
-            st.selectbox("Hiring request", [CLEAR_REQUEST, AMBIGUOUS_REQUEST], key="hiring_request")
-        else:
-            st.text_area("Hiring request", placeholder="Senior Data Analyst, Bengaluru, hybrid", max_chars=2000, key="hiring_request")
-        st.form_submit_button("Prepare search plan", type="primary", on_click=start_run, args=(demo,))
-    st.stop()
+@app.get("/")
+def home():
+    return FileResponse(ROOT / "web" / "index.html")
 
-run = st.session_state.run
-st.button("Start a new search", on_click=lambda: st.session_state.pop("run", None))
-if run.questions:
-    st.subheader("A few details before searching")
-    for number, question in enumerate(run.questions, 1):
-        st.write(f"{number}. {question}")
-    if st.session_state.demo:
-        st.caption(f"Example answer: {DEMO_ANSWER}")
-    with st.form("clarify"):
-        st.text_area("Your answer", max_chars=2000, key="clarification_answer")
-        st.form_submit_button("Resume search", type="primary", on_click=clarify_run)
-elif plan := run.proposed_plan:
-    st.subheader("Review search plan")
-    st.caption(f"Review the search for {run.result['intake'].role} in {plan.country.upper()}. Fetching starts after approval.")
-    with st.form("plan_review"):
-        st.text_area("Search titles, one per line", value="\n".join(plan.titles), max_chars=1004, key="plan_titles")
-        st.text_input("City or region", value=plan.location, max_chars=150, key="plan_location")
-        window, target, minimum = st.columns(3)
-        window.number_input("Initial window (days)", 1, 30, plan.days, key="plan_days")
-        target.number_input("Target ads per pass", 1, 300, plan.target, key="plan_target")
-        minimum.number_input("Minimum relevant ads", 1, 300, plan.minimum, key="plan_minimum")
-        st.caption("A thin sample can trigger two wider searches, at 60 and 90 days.")
-        st.form_submit_button("Approve and fetch postings", type="primary", on_click=approve_run)
-else:
-    brief = run.brief
-    readable = markdown(brief)
-    st.markdown(readable)
-    left, right = st.columns(2)
-    left.download_button("Download Markdown", readable, "brief.md", "text/markdown")
-    right.download_button("Download JSON", brief.model_dump_json(indent=2), "brief.json", "application/json")
+
+@app.get("/api/status")
+def status():
+    return {"live": all(os.getenv(k) for k in ("OPENAI_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY"))}
+
+
+@app.get("/api/samples/{name}")
+def sample(name: Literal["clear", "ambiguous"]):
+    brief = MarketBrief.model_validate_json((ROOT / "samples" / "live" / name / "brief.json").read_bytes())
+    return {"stage": "brief", "brief": brief.model_dump(), "markdown": markdown(brief)}
+
+
+@app.post("/api/runs")
+def start(form: RequestForm):
+    if not form.request.strip():
+        raise HTTPException(422, "Enter a hiring request.")
+    return present(Run(graph_for(form.mode), form.request), form.mode)
+
+
+@app.post("/api/answers")
+def answer(form: AnswerForm):
+    if not form.answer.strip():
+        raise HTTPException(422, "Enter an answer to continue.")
+    run, mode = restore(form.token, "clarify")
+    run.resume(form.answer)
+    return present(run, mode)
+
+
+@app.post("/api/approvals")
+def approve(form: ApprovalForm):
+    run, mode = restore(form.token, "plan")
+    if form.plan.country != run.proposed_plan.country:
+        raise HTTPException(422, "Start a new request to change the country.")
+    run.approve(form.plan.model_dump())
+    return present(run, mode)

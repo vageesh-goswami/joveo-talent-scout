@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123d36" />
+    <title>Research desk · Market Scout</title>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script type="module" src="/assets/site.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#desk"
+        ><i class="mark" aria-hidden="true"></i>Market Scout</a
+      >
+      <div class="nav-label">Workspace</div>
+      <nav aria-label="Workspace">
+        <a href="#desk" id="nav-desk"
+          ><i class="desk-icon" aria-hidden="true"></i>Research desk</a
+        ><a href="#library" id="nav-library"
+          ><i class="book-icon" aria-hidden="true"></i>Brief library</a
+        >
+      </nav>
+      <div class="sidebar-foot">
+        <span class="source-icon">⌁</span>
+        <div>
+          <strong>Data sources</strong><small>Adzuna · NVIDIA Nemotron</small>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="top">
+        <span
+          >Talent intelligence <b>/</b>
+          <strong id="where">Research desk</strong></span
+        ><a
+          class="repo"
+          href="https://github.com/vageesh-goswami/joveo-talent-scout"
+          target="_blank"
+          rel="noopener"
+          >Repository ↗</a
+        >
+      </header>
+      <div class="content" id="view"></div>
+      <div class="notice" role="status" id="notice" hidden></div>
+    </main>
+    <template id="desk-template">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="hero-label"><span></span>Talent Market Scout</div>
+          <h1>Research desk</h1>
+          <p>
+            Explore hiring demand, pay and skills for a role in a specific
+            market.
+          </p>
+        </div>
+        <div class="radar" aria-hidden="true">
+          <div class="sweep"></div>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+      <div class="desk-grid">
+        <section class="panel request-panel">
+          <div class="section-label"><i class="spark">✦</i> New research</div>
+          <h2>Start a market brief</h2>
+          <form id="request-form">
+            <fieldset>
+              <legend>Research mode</legend>
+              <div class="switch">
+                <label
+                  ><input type="radio" name="mode" value="demo" checked /><span
+                    >Offline demo</span
+                  ></label
+                ><label
+                  ><input type="radio" name="mode" value="live" /><span
+                    >Live research</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <div id="demo-controls">
+              <label for="sample">Hiring request</label
+              ><select id="sample">
+                <option value="Data Analyst, Bangalore">
+                  Data Analyst, Bangalore
+                </option>
+                <option value="Engineer, Texas">Engineer, Texas</option>
+              </select>
+              <p class="hint">
+                Two sample scenarios with synthetic listings. No API calls.
+              </p>
+            </div>
+            <div id="live-controls" hidden>
+              <label for="request">Hiring request</label
+              ><textarea
+                id="request"
+                maxlength="2000"
+                rows="2"
+                placeholder="e.g. Senior Data Analyst in Bengaluru, hybrid"
+              ></textarea>
+              <p class="hint" id="live-hint">
+                Uses current Adzuna postings and the configured AI provider.
+              </p>
+            </div>
+            <button class="primary" type="submit">
+              Prepare search plan <span>→</span>
+            </button>
+          </form>
+        </section>
+        <aside class="panel workflow">
+          <div class="section-label"><i class="spark">⌁</i> Workflow</div>
+          <h2>How research works</h2>
+          <ol>
+            <li>
+              <strong>Describe the role</strong>
+              <p>
+                Answer a follow-up if the role or location needs more detail.
+              </p>
+            </li>
+            <li>
+              <strong>Review the search plan</strong>
+              <p>Edit titles, date range and sample size before approving.</p>
+            </li>
+            <li>
+              <strong>Explore the evidence</strong>
+              <p>Read the market brief and inspect the postings behind it.</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+      <section class="library-preview">
+        <div class="section-head">
+          <h2>Sample briefs</h2>
+          <a href="#library">View library →</a>
+        </div>
+        <div class="sample-grid" id="preview-cards"></div>
+      </section>
+    </template>
+  </body>
+</html>

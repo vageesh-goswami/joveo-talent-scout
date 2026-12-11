@@ -1,5 +1,7 @@
 # Talent Market Scout
 
+[Open the research desk](https://joveo-talent-scout.vercel.app)
+
 Talent Market Scout turns a hiring request into a brief about job demand, advertised pay and commonly requested skills. It can ask for missing details, then continue the same run after the user replies. The output includes hiring recommendations, evidence IDs, source links and a search audit.
 
 ## Quick start
@@ -16,7 +18,11 @@ python -m scout "Engineer, Texas" --demo --out output/ambiguous
 
 In the second run, answer **Mechanical Engineer, Austin, Texas, USA.** Each run saves `brief.md` and `brief.json`. Offline mode supports these two scenarios with synthetic listings and scripted model responses. It uses the same graph, tool invocation, checkpoint and reporting code as live mode. See the generated [clear sample](samples/clear/brief.md) and [clarification sample](samples/ambiguous/brief.md).
 
-To open the web form, run `python -m streamlit run app.py`. Select a data source and prepare a search plan. Answer any clarification questions, then review the titles, location, date window and collection limits. Select **Approve and fetch postings** to start the search. Download the final brief as Markdown or JSON. In the CLI, type `approve` to accept the plan, or enter a JSON object with edited fields.
+To open the custom research desk, run `python -m uvicorn app:app --port 8518`, then open `http://localhost:8518`. Choose an offline demo or live research, describe the role and location, and review the proposed plan. Approve it to fetch postings. The brief library includes two historical live examples and up to six briefs saved in the current browser. Each brief has JSON and Markdown exports.
+
+The FastAPI service serves HTML, CSS and JavaScript directly. On Vercel, set `SCOUT_SESSION_SECRET` to a random secret shared by all instances. Paused requests carry a signed, 24-hour snapshot so a different instance can resume the same LangGraph thread. API credentials stay on the server. In the CLI, type `approve` to accept a plan or enter a JSON object with edited fields.
+
+The production site is deployed from the linked Vercel CLI project. Run `vercel deploy --prod` after updating the application.
 
 ## Live data
 
@@ -58,7 +64,7 @@ Confidence uses the number of observations behind each finding and coverage wher
 - Adzuna descriptions are snippets. The model may miss role details or skills, especially remote arrangements. Every reported skill must occur in the underlying snippet or title.
 - Pay excludes predicted amounts, ambiguous pay periods and other currencies. Hourly pay uses 2,080 hours per year. Single amounts are treated as point observations. Unlabeled provider amounts of at least 1,000 are treated as annual when the snippet gives no conflicting period. The comparison may miss legitimate ranges or retain some misclassified amounts.
 - The hiring outlook is a heuristic about posting activity. It has no applicant supply, time-to-fill or applicant conversion data. Competitive is the default when the evidence is inconclusive.
-- The in-memory checkpointer holds each run for the life of its process. The web form starts a new session after a restart or page reload.
+- The CLI uses an in-memory checkpointer. The web app restores signed checkpoints between HTTP requests. Browser storage holds paused requests and downloaded research may contain hiring details.
 - Two live examples use NVIDIA Nemotron and Adzuna. The [Bengaluru analyst brief](samples/live/clear/brief.md) proceeded directly to search. The [Austin engineering brief](samples/live/ambiguous/brief.md) resumed after one clarification. Their JSON exports contain the query logs and listing IDs. Both runs excluded listings that lacked a valid model classification.
 
 See the [architecture write-up](WRITEUP.md) and [walkthrough script](DEMO.md).

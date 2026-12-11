@@ -4,7 +4,8 @@ from threading import Barrier
 
 import httpx
 import pytest
-from streamlit.testing.v1 import AppTest
+from fastapi.testclient import TestClient
+from app import app
 
 from scout.demo import AMBIGUOUS_REQUEST, CLEAR_REQUEST, DEMO_ANSWER, DEMO_DATE, DemoJobs, DemoModel
 from scout.graph import build_graph
@@ -158,20 +159,22 @@ def test_salary(description, low, high, predicted, currency, expected):
     assert salary_midpoint(posting_from_ad(ad, "us"), "USD") == expected
 
 
-def test_web_form_resumes_and_displays_brief():
-    app = AppTest.from_file("app.py", default_timeout=30).run()
-    app.selectbox[0].select(AMBIGUOUS_REQUEST)
-    app.button[0].click().run()
-    assert "A few details" in app.subheader[0].value
-    app.text_area[0].input(DEMO_ANSWER)
-    app.button[1].click().run()
-    assert app.subheader[0].value == "Review search plan"
-    app.text_input[0].input("Austin")
-    app.number_input[2].set_value(3)
-    app.button[1].click().run()
-    assert not app.exception
-    assert any("Mechanical Engineer" in item.value and "0 broadenings" in item.value for item in app.markdown)
-    assert app.session_state.run.brief.run_notes.plan.location == "Austin"
+def test_website_restores_both_pauses_and_exports_the_brief():
+    client = TestClient(app)
+    assert client.get("/").status_code == 200
+    assert client.get("/assets/site.js").status_code == 200
+    first = client.post("/api/runs", json={"request": AMBIGUOUS_REQUEST, "mode": "demo"}).json()
+    assert first["stage"] == "clarify"
+    assert client.post("/api/answers", json={"token": "invalid", "answer": DEMO_ANSWER}).status_code == 409
+    second = client.post("/api/answers", json={"token": first["token"], "answer": DEMO_ANSWER}).json()
+    assert second["stage"] == "plan"
+    plan = {**second["plan"], "location": "Austin", "minimum": 3}
+    result = client.post("/api/approvals", json={"token": second["token"], "plan": plan}).json()
+    assert result["stage"] == "brief"
+    assert result["brief"]["run_notes"]["plan"]["location"] == "Austin"
+    assert result["brief"]["run_notes"]["relevant_postings"] == 4
+    assert "Mechanical Engineer" in result["markdown"]
+    assert client.get("/api/samples/clear").json()["brief"]["run_notes"]["mode"] == "live"
 
 
 def test_approval_validation_retry_and_concurrent_batches():
