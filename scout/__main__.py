@@ -1,4 +1,5 @@
 import argparse
+import json
 from pathlib import Path
 
 from .report import markdown
@@ -23,8 +24,21 @@ def main() -> None:
             for question in run.questions:
                 print(f"- {question}")
             run.resume(input("Your answer: "))
+        while run.proposed_plan:
+            print("\nProposed search plan")
+            print(run.proposed_plan.model_dump_json(indent=2))
+            answer = input("Type approve, or enter a JSON object with your edits: ").strip()
+            if not answer:
+                continue
+            try:
+                edits = {} if answer.casefold() == "approve" else json.loads(answer)
+                if not isinstance(edits, dict):
+                    raise ValueError("Enter an object containing the fields to edit.")
+                run.approve(edits)
+            except ValueError as error:
+                print(f"Review the plan: {error}")
     except (EOFError, KeyboardInterrupt):
-        parser.exit(1, "\nRun ended before clarification was complete.\n")
+        parser.exit(1, "\nRun ended before research was complete.\n")
     brief = run.brief
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "brief.json").write_text(brief.model_dump_json(indent=2) + "\n", encoding="utf-8")

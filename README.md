@@ -16,7 +16,7 @@ python -m scout "Engineer, Texas" --demo --out output/ambiguous
 
 In the second run, answer **Mechanical Engineer, Austin, Texas, USA.** Each run saves `brief.md` and `brief.json`. Offline mode supports these two scenarios with synthetic listings and scripted model responses. It uses the same graph, tool invocation, checkpoint and reporting code as live mode. See the generated [clear sample](samples/clear/brief.md) and [clarification sample](samples/ambiguous/brief.md).
 
-To open the web form, run `python -m streamlit run app.py`. Choose **Offline demo** or **Live Adzuna**, enter a request and select **Research market**. If prompted, enter an answer and select **Resume search**. Download the finished brief in either format.
+To open the web form, run `python -m streamlit run app.py`. Select a data source and prepare a search plan. Answer any clarification questions, then review the titles, location, date window and collection limits. Select **Approve and fetch postings** to start the search. Download the final brief as Markdown or JSON. In the CLI, type `approve` to accept the plan, or enter a JSON object with edited fields.
 
 ## Live data
 
@@ -40,14 +40,15 @@ flowchart TD
     B -->|Resume on same thread| A
     A -->|Clear request| C[Plan]
     A -->|Still unclear after two answers| G[Build brief]
-    C --> D[Fetch with search_jobs tool]
-    D --> E[Classify ads in batches of 25]
+    C --> P[Pause for plan approval or edits]
+    P -->|Approved| D[Fetch with search_jobs tool]
+    D --> E[Send parallel batches of 25 and merge results]
     E -->|Below 25 relevant ads and retry available| F[Broaden search]
     F --> D
     E -->|Enough evidence, retry cap, or provider stop| G
 ```
 
-The first search uses a 30-day window. Up to two broadenings expand it to 60 and 90 days and admit more equivalent titles. Each pass targets 60 newly collected ads and allows up to six pages of at most 50 ads. Relevance is evaluated before the graph decides whether to broaden. Dates, pay statistics and aggregate counts are computed in Python from the evaluated records.
+The first search defaults to a 30-day window. Up to two broadenings expand it to 60 and 90 days and admit more equivalent titles. Each pass defaults to a target of 60 newly collected ads and allows up to six pages of at most 50 ads. Relevance is evaluated before the graph decides whether to broaden. LangGraph dispatches batches with `Send` and merges results by posting ID before deciding whether to broaden. A run allows three concurrent operations. Structured responses that fail parsing or Pydantic validation get one retry. Dates, pay statistics and aggregate counts are computed in Python from the evaluated records.
 
 Confidence uses the number of observations behind each finding and coverage where applicable. **High** requires 25 observations and at least 50% coverage. **Medium** requires 10 and at least 20%. Other findings are **Low**. Demand counts the relevant sample. Compensation uses comparable pay rows divided by relevant ads. The skill insight uses the leading skill’s count and share.
 

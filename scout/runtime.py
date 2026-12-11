@@ -9,7 +9,7 @@ from langgraph.types import Command
 from .demo import DEMO_DATE, DemoJobs, DemoModel
 from .graph import build_graph
 from .jobs import Adzuna
-from .models import MarketBrief
+from .models import MarketBrief, Plan
 
 
 def create_graph(demo: bool):
@@ -27,13 +27,29 @@ def create_graph(demo: bool):
 class Run:
     def __init__(self, graph, request: str):
         self.graph = graph
-        self.config = {"configurable": {"thread_id": str(uuid4())}}
+        self.config = {"configurable": {"thread_id": str(uuid4())}, "max_concurrency": 3, "recursion_limit": 50}
         self.result = graph.invoke({"request": request.strip()[:2000]}, self.config)
 
     @property
     def questions(self) -> list[str]:
         pending = self.result.get("__interrupt__", ())
-        return pending[0].value["questions"] if pending else []
+        return pending[0].value.get("questions", []) if pending else []
+
+    @property
+    def proposed_plan(self) -> Plan | None:
+        pending = self.result.get("__interrupt__", ())
+        if pending and pending[0].value.get("kind") == "plan":
+            return Plan.model_validate(pending[0].value["plan"])
+        return None
+
+    def approve(self, edits: dict | None = None) -> None:
+        proposed = self.proposed_plan
+        if proposed is None:
+            raise ValueError("There is no search plan awaiting approval.")
+        approved = Plan.model_validate({**proposed.model_dump(), **(edits or {})})
+        if approved.country != proposed.country:
+            raise ValueError("Start a new request to change the country.")
+        self.result = self.graph.invoke(Command(resume=approved.model_dump()), self.config)
 
     @property
     def brief(self) -> MarketBrief:

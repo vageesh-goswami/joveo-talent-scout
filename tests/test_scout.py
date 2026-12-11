@@ -1,5 +1,6 @@
 from datetime import timedelta
 import json
+from threading import Barrier
 
 import httpx
 import pytest
@@ -8,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 from scout.demo import AMBIGUOUS_REQUEST, CLEAR_REQUEST, DEMO_ANSWER, DEMO_DATE, DemoJobs, DemoModel
 from scout.graph import build_graph
 from scout.jobs import Adzuna, posting_from_ad
-from scout.models import Batch, Classification, Posting, SearchPage
+from scout.models import Batch, Classification, Intake, Posting, SearchPage
 from scout.report import salary_midpoint
 from scout.runtime import Run, create_graph
 
@@ -27,9 +28,13 @@ def test_clear_and_ambiguous_threads():
     clear = Run(graph, CLEAR_REQUEST)
     assert clear.config != paused.config
     assert not clear.questions
+    assert clear.proposed_plan and not clear.result.get("searches")
+    clear.approve()
     assert clear.brief.run_notes.relevant_postings == 32
     paused.resume(DEMO_ANSWER)
     assert not paused.questions
+    assert paused.proposed_plan and not paused.result.get("searches")
+    paused.approve()
     assert paused.config["configurable"]["thread_id"] == thread_id
     assert paused.brief.run_notes.clarification[0].answer == DEMO_ANSWER
     assert paused.brief.run_notes.broadenings == 2
@@ -79,6 +84,7 @@ def test_more_than_200_postings_are_batched_and_auditable():
             ], provider_count=100)
 
     run = Run(build_graph(TrackingModel(), ManyJobs(), mode="demo", today=DEMO_DATE), CLEAR_REQUEST)
+    run.approve()
     assert run.brief.run_notes.relevant_postings == 100
     assert max(batch_sizes) == 25
 
@@ -97,6 +103,7 @@ def test_more_than_200_postings_are_batched_and_auditable():
 
     batch_sizes.clear()
     run = Run(build_graph(ThinModel(), ManyJobs(), mode="demo", today=DEMO_DATE), CLEAR_REQUEST)
+    run.approve()
     assert sum(batch_sizes) == 300
     assert max(batch_sizes) == 25
     assert run.brief.run_notes.broadenings == 2
@@ -110,7 +117,9 @@ def test_more_than_200_postings_are_batched_and_auditable():
 def test_http_failures_and_partial_payload(monkeypatch):
     provider = Adzuna("test-id", "test-key")
     monkeypatch.setattr(httpx, "get", lambda *args, **kwargs: httpx.Response(429))
-    brief = Run(build_graph(DemoModel(), provider, today=DEMO_DATE), CLEAR_REQUEST).brief
+    run = Run(build_graph(DemoModel(), provider, today=DEMO_DATE), CLEAR_REQUEST)
+    run.approve()
+    brief = run.brief
     assert len(brief.run_notes.searches) == 1
     assert brief.run_notes.status == "limited"
     assert "rate limit" in brief.run_notes.searches[0].warning
@@ -119,7 +128,9 @@ def test_http_failures_and_partial_payload(monkeypatch):
         raise httpx.ReadTimeout("test-key")
 
     monkeypatch.setattr(httpx, "get", timeout)
-    brief = Run(build_graph(DemoModel(), provider, today=DEMO_DATE), CLEAR_REQUEST).brief
+    run = Run(build_graph(DemoModel(), provider, today=DEMO_DATE), CLEAR_REQUEST)
+    run.approve()
+    brief = run.brief
     assert "test-key" not in brief.model_dump_json()
     assert brief.run_notes.broadenings == 2
     assert "timed out" in brief.run_notes.searches[0].warning
@@ -154,5 +165,38 @@ def test_web_form_resumes_and_displays_brief():
     assert "A few details" in app.subheader[0].value
     app.text_area[0].input(DEMO_ANSWER)
     app.button[1].click().run()
+    assert app.subheader[0].value == "Review search plan"
+    app.text_input[0].input("Austin")
+    app.number_input[2].set_value(3)
+    app.button[1].click().run()
     assert not app.exception
-    assert any("Mechanical Engineer" in item.value and "2 broadenings" in item.value for item in app.markdown)
+    assert any("Mechanical Engineer" in item.value and "0 broadenings" in item.value for item in app.markdown)
+    assert app.session_state.run.brief.run_notes.plan.location == "Austin"
+
+
+def test_approval_validation_retry_and_concurrent_batches():
+    barrier = Barrier(2, timeout=10)
+    intake_calls = []
+
+    class FlakyModel(DemoModel):
+        def with_structured_output(self, schema, **kwargs):
+            return FlakyModel(schema)
+
+        def invoke(self, messages):
+            if self.schema is Intake:
+                intake_calls.append(1)
+                if len(intake_calls) == 1:
+                    return "malformed"
+            if self.schema is Batch:
+                barrier.wait()
+            return super().invoke(messages)
+
+    run = Run(build_graph(FlakyModel(), DemoJobs(), mode="demo", today=DEMO_DATE), CLEAR_REQUEST)
+    assert len(intake_calls) == 2
+    with pytest.raises(ValueError):
+        run.approve({"titles": []})
+    assert run.proposed_plan and not run.result.get("searches")
+    run.approve({"titles": ["Data Analyst"], "target": 50})
+    assert not barrier.broken
+    assert run.brief.run_notes.relevant_postings == 32
+    assert all(item.title == "Data Analyst" for item in run.brief.run_notes.searches)

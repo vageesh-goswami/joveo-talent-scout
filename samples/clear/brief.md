@@ -26,6 +26,7 @@ Data Analyst in Bengaluru returned 32 relevant postings in the collected sample.
 - Planned titles — Data Analyst, Reporting Analyst, Analytics Analyst · Bengaluru · 30-day starting window · target 60 ads
 - No clarification was needed.
 - Offline demo with synthetic postings. These figures are illustrative.
+- The user approved the proposed search plan.
 - Demand counts unique relevant ads in the collected sample. Provider totals are per query and may overlap.
 - Advertiser names can include staffing agencies. Job ads provide no direct measure of available candidates.
 - Salary uses disclosed comparable pay, taking the midpoint of each range or the single amount shown. Explicit hourly rates annualize at 2,080 hours. No foreign-exchange conversion is applied.

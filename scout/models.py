@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 Currency = Literal["USD", "GBP", "EUR", "CAD", "AUD", "INR", "NZD", "SGD", "BRL", "MXN", "PLN", "ZAR", "CHF"]
@@ -28,12 +28,36 @@ class Titles(BaseModel):
 
 
 class Plan(BaseModel):
-    titles: list[str]
-    location: str
+    titles: list[str] = Field(min_length=1, max_length=5)
+    location: str = Field(min_length=1, max_length=150)
     country: str
-    days: int = 30
-    target: int = 60
-    minimum: int = 25
+    days: int = Field(default=30, ge=1, le=30)
+    target: int = Field(default=60, ge=1, le=300)
+    minimum: int = Field(default=25, ge=1, le=300)
+
+    @field_validator("titles")
+    @classmethod
+    def clean_titles(cls, titles: list[str]) -> list[str]:
+        cleaned = {}
+        for raw in titles:
+            title = raw.strip()
+            if not title or len(title) > 200:
+                raise ValueError("Each search title must contain 1 to 200 characters.")
+            cleaned.setdefault(title.casefold(), title)
+        return list(cleaned.values())
+
+    @field_validator("location")
+    @classmethod
+    def clean_location(cls, location: str) -> str:
+        if not location.strip():
+            raise ValueError("Enter a city or region.")
+        return location.strip()
+
+    @model_validator(mode="after")
+    def check_minimum(self):
+        if self.minimum > self.target:
+            raise ValueError("The evidence minimum must be at most the collection target.")
+        return self
 
 
 class Posting(BaseModel):

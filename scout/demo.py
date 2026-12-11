@@ -63,8 +63,9 @@ class DemoModel:
 class DemoJobs:
     def search(self, country: str, title: str, location: str, days: int, page: int) -> SearchPage:
         role = "Data Analyst" if country == "in" else "Mechanical Engineer"
-        count = 32 if country == "in" else {30: 4, 60: 6, 90: 8}[days]
-        if page > 1 or title != role:
+        count = 32 if country == "in" else 8
+        locations = {"bengaluru", "bangalore"} if country == "in" else {"austin", "austin, texas"}
+        if page > 1 or title.casefold() != role.casefold() or location.casefold() not in locations:
             return SearchPage(provider_count=0)
         skills = DEMO_SKILLS[role]
         postings = []
@@ -75,6 +76,8 @@ class DemoJobs:
                 base = 36
             selected = [skill for offset, skill in enumerate(skills) if offset == 0 or (index + offset) % 3 != 0]
             age = (index % 30 + 1) if country == "in" else [1, 8, 16, 29, 38, 55, 70, 84][index]
+            if age > days:
+                continue
             postings.append(Posting(
                 id=f"demo-{country}-{index + 1:02}", title=role,
                 employer=("Example Company A", "Example Company B", "Example Company C",
@@ -85,4 +88,4 @@ class DemoJobs:
                 salary_max=(base * 1.15) if index % 5 != 0 else None,
                 salary_predicted=index % 7 == 3, currency="INR" if country == "in" else "USD", period=period,
             ))
-        return SearchPage(postings=postings, provider_count=count)
+        return SearchPage(postings=postings, provider_count=len(postings))

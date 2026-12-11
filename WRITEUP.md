@@ -18,7 +18,7 @@ An explicit LangGraph `StateGraph` separates intake, clarification, planning, to
 
 The clarification node calls `interrupt()` with one to three questions. An in-memory checkpointer preserves the state, and the UI or CLI resumes with `Command(resume=answer)` using the same thread ID. The node records the answer and returns to intake. After two unresolved answers, the graph returns a brief with unresolved questions and no search results.
 
-Searches widen from 30 to 60 to 90 days while preserving geography. Ads are classified in batches of 25 and aggregated by unique posting ID. The report records evidence IDs for insights, plus advertiser and skill counts, disclosed-pay coverage and annual salary quartiles. Confidence thresholds reflect the count and coverage behind an observation.
+Before the first fetch, a second interrupt presents the proposed plan. Approval can edit the titles, location, initial date window, target and evidence minimum. The graph validates the edits, then searches the approved geography. Thin searches can widen to 60 and 90 days. LangGraph’s `Send` API distributes new ads in batches of 25 across up to three concurrent workers. Their results merge by posting ID before the next routing decision. A malformed structured response gets one retry. The report records evidence IDs for insights, plus advertiser and skill counts, disclosed-pay coverage and annual salary quartiles. Confidence thresholds reflect the count and coverage behind an observation.
 
 ## Where it fails
 
