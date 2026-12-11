@@ -1,0 +1,398 @@
+{
+  "role": "Mechanical Engineer",
+  "location": "Austin, Texas",
+  "summary": "Mechanical Engineer in Austin, Texas returned 8 relevant postings in the collected sample. Treat the findings as directional because collection was limited.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "finding": "Found 8 unique relevant ads. 4 of 8 dated ads were posted in the last 30 days. The most frequent advertiser was Example Company A (2).",
+      "confidence": "Low",
+      "posting_count": 8,
+      "evidence_ids": [
+        "demo-us-01",
+        "demo-us-02",
+        "demo-us-03",
+        "demo-us-04",
+        "demo-us-05",
+        "demo-us-06",
+        "demo-us-07",
+        "demo-us-08"
+      ]
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "5 of 8 relevant ads disclosed pay (62%). Among 5 comparable ads, median pay was USD 88,150 per year. The middle 50% was 81,700 to 94,600.",
+      "confidence": "Low",
+      "posting_count": 5,
+      "evidence_ids": [
+        "demo-us-02",
+        "demo-us-03",
+        "demo-us-05",
+        "demo-us-07",
+        "demo-us-08"
+      ]
+    },
+    {
+      "dimension": "Skills",
+      "finding": "AutoCAD led the observed skills, appearing in 8 of 8 relevant ads.",
+      "confidence": "Low",
+      "posting_count": 8,
+      "evidence_ids": [
+        "demo-us-01",
+        "demo-us-02",
+        "demo-us-03",
+        "demo-us-04",
+        "demo-us-05",
+        "demo-us-06",
+        "demo-us-07",
+        "demo-us-08"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Mechanical Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "median": 88150,
+      "p25": 81700,
+      "p75": 94600
+    },
+    "top_skills": [
+      "AutoCAD",
+      "SolidWorks",
+      "FEA"
+    ]
+  },
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "Working assumption because the available evidence cannot establish hiring difficulty."
+  },
+  "run_notes": {
+    "mode": "demo",
+    "status": "limited",
+    "as_of": "2026-12-12",
+    "clarification": [
+      {
+        "questions": [
+          "Which engineering specialty should I research?",
+          "Which Texas city or metro should I search, or should the search be statewide?"
+        ],
+        "answer": "Mechanical Engineer, Austin, Texas, USA."
+      }
+    ],
+    "unresolved_questions": [],
+    "plan": {
+      "titles": [
+        "Mechanical Engineer",
+        "Mechanical Design Engineer",
+        "Mechanical Systems Engineer"
+      ],
+      "location": "Austin, Texas",
+      "country": "us",
+      "days": 30,
+      "target": 60,
+      "minimum": 25
+    },
+    "searches": [
+      {
+        "title": "Mechanical Engineer",
+        "location": "Austin, Texas",
+        "days": 30,
+        "page": 1,
+        "returned": 4,
+        "provider_count": 4,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Design Engineer",
+        "location": "Austin, Texas",
+        "days": 30,
+        "page": 1,
+        "returned": 0,
+        "provider_count": 0,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Engineer",
+        "location": "Austin, Texas",
+        "days": 60,
+        "page": 1,
+        "returned": 6,
+        "provider_count": 6,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Design Engineer",
+        "location": "Austin, Texas",
+        "days": 60,
+        "page": 1,
+        "returned": 0,
+        "provider_count": 0,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Systems Engineer",
+        "location": "Austin, Texas",
+        "days": 60,
+        "page": 1,
+        "returned": 0,
+        "provider_count": 0,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Engineer",
+        "location": "Austin, Texas",
+        "days": 90,
+        "page": 1,
+        "returned": 8,
+        "provider_count": 8,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Design Engineer",
+        "location": "Austin, Texas",
+        "days": 90,
+        "page": 1,
+        "returned": 0,
+        "provider_count": 0,
+        "warning": ""
+      },
+      {
+        "title": "Mechanical Systems Engineer",
+        "location": "Austin, Texas",
+        "days": 90,
+        "page": 1,
+        "returned": 0,
+        "provider_count": 0,
+        "warning": ""
+      }
+    ],
+    "broadenings": 2,
+    "unique_postings_reviewed": 8,
+    "relevant_postings": 8,
+    "assumptions": [
+      "Offline demo with synthetic postings. These figures are illustrative.",
+      "Demand counts unique relevant ads in the collected sample. Provider totals are per query and may overlap.",
+      "Advertiser names can include staffing agencies. Job ads provide no direct measure of available candidates.",
+      "Salary uses disclosed comparable pay, taking the midpoint of each range or the single amount shown. Explicit hourly rates annualize at 2,080 hours. No foreign-exchange conversion is applied.",
+      "Skill counts rely on the text present in the available snippets.",
+      "The sample fell below the 25-posting evidence floor after 2 broadenings."
+    ]
+  },
+  "top_employers": [
+    {
+      "name": "Example Company A",
+      "count": 2,
+      "evidence_ids": [
+        "demo-us-01",
+        "demo-us-06"
+      ]
+    },
+    {
+      "name": "Example Company B",
+      "count": 2,
+      "evidence_ids": [
+        "demo-us-02",
+        "demo-us-07"
+      ]
+    },
+    {
+      "name": "Example Company C",
+      "count": 2,
+      "evidence_ids": [
+        "demo-us-03",
+        "demo-us-08"
+      ]
+    },
+    {
+      "name": "Example Company D",
+      "count": 1,
+      "evidence_ids": [
+        "demo-us-04"
+      ]
+    },
+    {
+      "name": "Example Company E",
+      "count": 1,
+      "evidence_ids": [
+        "demo-us-05"
+      ]
+    }
+  ],
+  "top_skills": [
+    {
+      "name": "AutoCAD",
+      "count": 8,
+      "evidence_ids": [
+        "demo-us-01",
+        "demo-us-02",
+        "demo-us-03",
+        "demo-us-04",
+        "demo-us-05",
+        "demo-us-06",
+        "demo-us-07",
+        "demo-us-08"
+      ]
+    },
+    {
+      "name": "SolidWorks",
+      "count": 6,
+      "evidence_ids": [
+        "demo-us-01",
+        "demo-us-02",
+        "demo-us-04",
+        "demo-us-05",
+        "demo-us-07",
+        "demo-us-08"
+      ]
+    },
+    {
+      "name": "FEA",
+      "count": 5,
+      "evidence_ids": [
+        "demo-us-02",
+        "demo-us-03",
+        "demo-us-05",
+        "demo-us-06",
+        "demo-us-08"
+      ]
+    },
+    {
+      "name": "GD&T",
+      "count": 5,
+      "evidence_ids": [
+        "demo-us-01",
+        "demo-us-03",
+        "demo-us-04",
+        "demo-us-06",
+        "demo-us-07"
+      ]
+    }
+  ],
+  "recent_30_days": 4,
+  "date_known_count": 8,
+  "pay_disclosure_rate": 0.625,
+  "evidence": [
+    {
+      "id": "demo-us-01",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company A",
+      "location": "Austin, Texas",
+      "posted": "2026-12-11",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "GD&T",
+        "SolidWorks"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-us-02",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company B",
+      "location": "Austin, Texas",
+      "posted": "2026-12-04",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "FEA",
+        "SolidWorks"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 80496.0
+    },
+    {
+      "id": "demo-us-03",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company C",
+      "location": "Austin, Texas",
+      "posted": "2026-11-26",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "FEA",
+        "GD&T"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 81700.0
+    },
+    {
+      "id": "demo-us-04",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company D",
+      "location": "Austin, Texas",
+      "posted": "2026-11-13",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "GD&T",
+        "SolidWorks"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-us-05",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company E",
+      "location": "Austin, Texas",
+      "posted": "2026-11-04",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "FEA",
+        "SolidWorks"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 88150.0
+    },
+    {
+      "id": "demo-us-06",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company A",
+      "location": "Austin, Texas",
+      "posted": "2026-10-18",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "FEA",
+        "GD&T"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-us-07",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company B",
+      "location": "Austin, Texas",
+      "posted": "2026-10-03",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "GD&T",
+        "SolidWorks"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 94600.0
+    },
+    {
+      "id": "demo-us-08",
+      "title": "Mechanical Engineer",
+      "employer": "Example Company C",
+      "location": "Austin, Texas",
+      "posted": "2026-09-19",
+      "url": "",
+      "skills": [
+        "AutoCAD",
+        "FEA",
+        "SolidWorks"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 97825.0
+    }
+  ]
+}

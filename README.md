@@ -1,0 +1,65 @@
+# Talent Market Scout
+
+Talent Market Scout turns a hiring request into a brief about job demand, advertised pay and commonly requested skills. It can ask for missing details, then continue the same run after the user replies. The output includes hiring recommendations, evidence IDs, source links and a search audit.
+
+## Quick start
+
+Use Python 3.12 or 3.13. Run the commands from this project directory.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m scout "Data Analyst, Bangalore" --demo
+python -m scout "Engineer, Texas" --demo --out output/ambiguous
+```
+
+In the second run, answer **Mechanical Engineer, Austin, Texas, USA.** Each run saves `brief.md` and `brief.json`. Offline mode supports these two scenarios with synthetic listings and scripted model responses. It uses the same graph, tool invocation, checkpoint and reporting code as live mode. See the generated [clear sample](samples/clear/brief.md) and [clarification sample](samples/ambiguous/brief.md).
+
+To open the web form, run `python -m streamlit run app.py`. Choose **Offline demo** or **Live Adzuna**, enter a request and select **Research market**. If prompted, enter an answer and select **Resume search**. Download the finished brief in either format.
+
+## Live data
+
+Copy `.env.example` to `.env`. Fill in an OpenAI API key, an Adzuna app ID and an Adzuna app key. `OPENAI_MODEL` defaults to `gpt-4.1-mini`. Use a model that supports tool calling and structured outputs. The local environment file is ignored by Git.
+
+```powershell
+Copy-Item .env.example .env
+python -m scout "Data Analyst, Bangalore" --out output/live-clear
+python -m scout "Engineer, Texas" --out output/live-ambiguous
+```
+
+The live path sends the hiring request and retrieved snippets to the configured OpenAI model. Adzuna details are documented in its [search reference](https://developer.adzuna.com/docs/search) and [terms of service](https://developer.adzuna.com/docs/terms_of_service). Check the source terms before publishing listing data or using the app commercially.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A[Intake] -->|Needs details| B[Pause for clarification]
+    B -->|Resume on same thread| A
+    A -->|Clear request| C[Plan]
+    A -->|Still unclear after two answers| G[Build brief]
+    C --> D[Fetch with search_jobs tool]
+    D --> E[Classify ads in batches of 25]
+    E -->|Below 25 relevant ads and retry available| F[Broaden search]
+    F --> D
+    E -->|Enough evidence, retry cap, or provider stop| G
+```
+
+The first search uses a 30-day window. Up to two broadenings expand it to 60 and 90 days and admit more equivalent titles. Each pass targets 60 newly collected ads and allows up to six pages of at most 50 ads. Relevance is evaluated before the graph decides whether to broaden. Dates, pay statistics and aggregate counts are computed in Python from the evaluated records.
+
+Confidence uses the number of observations behind each finding and coverage where applicable. **High** requires 25 observations and at least 50% coverage. **Medium** requires 10 and at least 20%. Other findings are **Low**. Demand counts the relevant sample. Compensation uses comparable pay rows divided by relevant ads. The skill insight uses the leading skill’s count and share.
+
+## Known limitations
+
+- Counts describe the collected Adzuna sample, which may include reposts and agency ads. Overlapping provider totals are retained in the query log for context.
+- Adzuna descriptions are snippets. The model may miss role details or skills, especially remote arrangements. Every reported skill must occur in the underlying snippet or title.
+- Pay excludes predicted amounts, ambiguous pay periods and other currencies. Hourly pay uses 2,080 hours per year. Single amounts are treated as point observations. Unlabeled provider amounts of at least 1,000 are treated as annual when the snippet gives no conflicting period. The comparison may miss legitimate ranges or retain some misclassified amounts.
+- The hiring outlook is a heuristic about posting activity. It has no applicant supply, time-to-fill or applicant conversion data. Competitive is the default when the evidence is inconclusive.
+- The in-memory checkpointer holds each run for the life of its process. The web form starts a new session after a restart or page reload.
+- The checked-in examples use synthetic data. Run both examples with live credentials before submitting them as evidence of real API behavior.
+
+See the [architecture write-up](WRITEUP.md) and [walkthrough script](DEMO.md).
+
+## Verification
+
+Install `pytest` into the environment, then run `python -m pytest -q`. The tests use synthetic or mocked data and require zero API keys.

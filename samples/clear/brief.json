@@ -1,0 +1,946 @@
+{
+  "role": "Data Analyst",
+  "location": "Bengaluru",
+  "summary": "Data Analyst in Bengaluru returned 32 relevant postings in the collected sample. 32 dated ads were recent, and the hiring outlook is competitive.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "finding": "Found 32 unique relevant ads. 32 of 32 dated ads were posted in the last 30 days. The most frequent advertiser was Example Company A (7).",
+      "confidence": "High",
+      "posting_count": 32,
+      "evidence_ids": [
+        "demo-in-01",
+        "demo-in-02",
+        "demo-in-03",
+        "demo-in-04",
+        "demo-in-05",
+        "demo-in-06",
+        "demo-in-07",
+        "demo-in-08",
+        "demo-in-09",
+        "demo-in-10",
+        "demo-in-11",
+        "demo-in-12",
+        "demo-in-13",
+        "demo-in-14",
+        "demo-in-15",
+        "demo-in-16",
+        "demo-in-17",
+        "demo-in-18",
+        "demo-in-19",
+        "demo-in-20",
+        "demo-in-21",
+        "demo-in-22",
+        "demo-in-23",
+        "demo-in-24",
+        "demo-in-25",
+        "demo-in-26",
+        "demo-in-27",
+        "demo-in-28",
+        "demo-in-29",
+        "demo-in-30",
+        "demo-in-31",
+        "demo-in-32"
+      ]
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "21 of 32 relevant ads disclosed pay (66%). Among 21 comparable ads, median pay was INR 969,650 per year. The middle 50% was 853,550 to 1,124,450.",
+      "confidence": "Medium",
+      "posting_count": 21,
+      "evidence_ids": [
+        "demo-in-02",
+        "demo-in-03",
+        "demo-in-05",
+        "demo-in-07",
+        "demo-in-08",
+        "demo-in-09",
+        "demo-in-10",
+        "demo-in-12",
+        "demo-in-13",
+        "demo-in-14",
+        "demo-in-15",
+        "demo-in-17",
+        "demo-in-19",
+        "demo-in-20",
+        "demo-in-22",
+        "demo-in-23",
+        "demo-in-24",
+        "demo-in-27",
+        "demo-in-28",
+        "demo-in-29",
+        "demo-in-30"
+      ]
+    },
+    {
+      "dimension": "Skills",
+      "finding": "PostgreSQL led the observed skills, appearing in 32 of 32 relevant ads.",
+      "confidence": "High",
+      "posting_count": 32,
+      "evidence_ids": [
+        "demo-in-01",
+        "demo-in-02",
+        "demo-in-03",
+        "demo-in-04",
+        "demo-in-05",
+        "demo-in-06",
+        "demo-in-07",
+        "demo-in-08",
+        "demo-in-09",
+        "demo-in-10",
+        "demo-in-11",
+        "demo-in-12",
+        "demo-in-13",
+        "demo-in-14",
+        "demo-in-15",
+        "demo-in-16",
+        "demo-in-17",
+        "demo-in-18",
+        "demo-in-19",
+        "demo-in-20",
+        "demo-in-21",
+        "demo-in-22",
+        "demo-in-23",
+        "demo-in-24",
+        "demo-in-25",
+        "demo-in-26",
+        "demo-in-27",
+        "demo-in-28",
+        "demo-in-29",
+        "demo-in-30",
+        "demo-in-31",
+        "demo-in-32"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": {
+      "currency": "INR",
+      "period": "year",
+      "median": 969650,
+      "p25": 853550,
+      "p75": 1124450
+    },
+    "top_skills": [
+      "PostgreSQL",
+      "SQL",
+      "Excel"
+    ]
+  },
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "32 recent ads indicate some employer demand, with limited visibility into candidate supply."
+  },
+  "run_notes": {
+    "mode": "demo",
+    "status": "complete",
+    "as_of": "2026-12-12",
+    "clarification": [],
+    "unresolved_questions": [],
+    "plan": {
+      "titles": [
+        "Data Analyst",
+        "Reporting Analyst",
+        "Analytics Analyst"
+      ],
+      "location": "Bengaluru",
+      "country": "in",
+      "days": 30,
+      "target": 60,
+      "minimum": 25
+    },
+    "searches": [
+      {
+        "title": "Data Analyst",
+        "location": "Bengaluru",
+        "days": 30,
+        "page": 1,
+        "returned": 32,
+        "provider_count": 32,
+        "warning": ""
+      },
+      {
+        "title": "Reporting Analyst",
+        "location": "Bengaluru",
+        "days": 30,
+        "page": 1,
+        "returned": 0,
+        "provider_count": 0,
+        "warning": ""
+      }
+    ],
+    "broadenings": 0,
+    "unique_postings_reviewed": 32,
+    "relevant_postings": 32,
+    "assumptions": [
+      "Offline demo with synthetic postings. These figures are illustrative.",
+      "Demand counts unique relevant ads in the collected sample. Provider totals are per query and may overlap.",
+      "Advertiser names can include staffing agencies. Job ads provide no direct measure of available candidates.",
+      "Salary uses disclosed comparable pay, taking the midpoint of each range or the single amount shown. Explicit hourly rates annualize at 2,080 hours. No foreign-exchange conversion is applied.",
+      "Skill counts rely on the text present in the available snippets."
+    ]
+  },
+  "top_employers": [
+    {
+      "name": "Example Company A",
+      "count": 7,
+      "evidence_ids": [
+        "demo-in-01",
+        "demo-in-06",
+        "demo-in-11",
+        "demo-in-16",
+        "demo-in-21",
+        "demo-in-26",
+        "demo-in-31"
+      ]
+    },
+    {
+      "name": "Example Company B",
+      "count": 7,
+      "evidence_ids": [
+        "demo-in-02",
+        "demo-in-07",
+        "demo-in-12",
+        "demo-in-17",
+        "demo-in-22",
+        "demo-in-27",
+        "demo-in-32"
+      ]
+    },
+    {
+      "name": "Example Company C",
+      "count": 6,
+      "evidence_ids": [
+        "demo-in-03",
+        "demo-in-08",
+        "demo-in-13",
+        "demo-in-18",
+        "demo-in-23",
+        "demo-in-28"
+      ]
+    },
+    {
+      "name": "Example Company D",
+      "count": 6,
+      "evidence_ids": [
+        "demo-in-04",
+        "demo-in-09",
+        "demo-in-14",
+        "demo-in-19",
+        "demo-in-24",
+        "demo-in-29"
+      ]
+    },
+    {
+      "name": "Example Company E",
+      "count": 6,
+      "evidence_ids": [
+        "demo-in-05",
+        "demo-in-10",
+        "demo-in-15",
+        "demo-in-20",
+        "demo-in-25",
+        "demo-in-30"
+      ]
+    }
+  ],
+  "top_skills": [
+    {
+      "name": "PostgreSQL",
+      "count": 32,
+      "evidence_ids": [
+        "demo-in-01",
+        "demo-in-02",
+        "demo-in-03",
+        "demo-in-04",
+        "demo-in-05",
+        "demo-in-06",
+        "demo-in-07",
+        "demo-in-08",
+        "demo-in-09",
+        "demo-in-10",
+        "demo-in-11",
+        "demo-in-12",
+        "demo-in-13",
+        "demo-in-14",
+        "demo-in-15",
+        "demo-in-16",
+        "demo-in-17",
+        "demo-in-18",
+        "demo-in-19",
+        "demo-in-20",
+        "demo-in-21",
+        "demo-in-22",
+        "demo-in-23",
+        "demo-in-24",
+        "demo-in-25",
+        "demo-in-26",
+        "demo-in-27",
+        "demo-in-28",
+        "demo-in-29",
+        "demo-in-30",
+        "demo-in-31",
+        "demo-in-32"
+      ]
+    },
+    {
+      "name": "SQL",
+      "count": 32,
+      "evidence_ids": [
+        "demo-in-01",
+        "demo-in-02",
+        "demo-in-03",
+        "demo-in-04",
+        "demo-in-05",
+        "demo-in-06",
+        "demo-in-07",
+        "demo-in-08",
+        "demo-in-09",
+        "demo-in-10",
+        "demo-in-11",
+        "demo-in-12",
+        "demo-in-13",
+        "demo-in-14",
+        "demo-in-15",
+        "demo-in-16",
+        "demo-in-17",
+        "demo-in-18",
+        "demo-in-19",
+        "demo-in-20",
+        "demo-in-21",
+        "demo-in-22",
+        "demo-in-23",
+        "demo-in-24",
+        "demo-in-25",
+        "demo-in-26",
+        "demo-in-27",
+        "demo-in-28",
+        "demo-in-29",
+        "demo-in-30",
+        "demo-in-31",
+        "demo-in-32"
+      ]
+    },
+    {
+      "name": "Excel",
+      "count": 22,
+      "evidence_ids": [
+        "demo-in-01",
+        "demo-in-02",
+        "demo-in-04",
+        "demo-in-05",
+        "demo-in-07",
+        "demo-in-08",
+        "demo-in-10",
+        "demo-in-11",
+        "demo-in-13",
+        "demo-in-14",
+        "demo-in-16",
+        "demo-in-17",
+        "demo-in-19",
+        "demo-in-20",
+        "demo-in-22",
+        "demo-in-23",
+        "demo-in-25",
+        "demo-in-26",
+        "demo-in-28",
+        "demo-in-29",
+        "demo-in-31",
+        "demo-in-32"
+      ]
+    },
+    {
+      "name": "Power BI",
+      "count": 21,
+      "evidence_ids": [
+        "demo-in-02",
+        "demo-in-03",
+        "demo-in-05",
+        "demo-in-06",
+        "demo-in-08",
+        "demo-in-09",
+        "demo-in-11",
+        "demo-in-12",
+        "demo-in-14",
+        "demo-in-15",
+        "demo-in-17",
+        "demo-in-18",
+        "demo-in-20",
+        "demo-in-21",
+        "demo-in-23",
+        "demo-in-24",
+        "demo-in-26",
+        "demo-in-27",
+        "demo-in-29",
+        "demo-in-30",
+        "demo-in-32"
+      ]
+    },
+    {
+      "name": "Python",
+      "count": 21,
+      "evidence_ids": [
+        "demo-in-01",
+        "demo-in-03",
+        "demo-in-04",
+        "demo-in-06",
+        "demo-in-07",
+        "demo-in-09",
+        "demo-in-10",
+        "demo-in-12",
+        "demo-in-13",
+        "demo-in-15",
+        "demo-in-16",
+        "demo-in-18",
+        "demo-in-19",
+        "demo-in-21",
+        "demo-in-22",
+        "demo-in-24",
+        "demo-in-25",
+        "demo-in-27",
+        "demo-in-28",
+        "demo-in-30",
+        "demo-in-31"
+      ]
+    }
+  ],
+  "recent_30_days": 32,
+  "date_known_count": 32,
+  "pay_disclosure_rate": 0.6562,
+  "evidence": [
+    {
+      "id": "demo-in-01",
+      "title": "Data Analyst",
+      "employer": "Example Company A",
+      "location": "Bengaluru",
+      "posted": "2026-12-11",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-02",
+      "title": "Data Analyst",
+      "employer": "Example Company B",
+      "location": "Bengaluru",
+      "posted": "2026-12-10",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 718100.0
+    },
+    {
+      "id": "demo-in-03",
+      "title": "Data Analyst",
+      "employer": "Example Company C",
+      "location": "Bengaluru",
+      "posted": "2026-12-09",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 737450.0
+    },
+    {
+      "id": "demo-in-04",
+      "title": "Data Analyst",
+      "employer": "Example Company D",
+      "location": "Bengaluru",
+      "posted": "2026-12-08",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-05",
+      "title": "Data Analyst",
+      "employer": "Example Company E",
+      "location": "Bengaluru",
+      "posted": "2026-12-07",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 776150.0
+    },
+    {
+      "id": "demo-in-06",
+      "title": "Data Analyst",
+      "employer": "Example Company A",
+      "location": "Bengaluru",
+      "posted": "2026-12-06",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-07",
+      "title": "Data Analyst",
+      "employer": "Example Company B",
+      "location": "Bengaluru",
+      "posted": "2026-12-05",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 814850.0
+    },
+    {
+      "id": "demo-in-08",
+      "title": "Data Analyst",
+      "employer": "Example Company C",
+      "location": "Bengaluru",
+      "posted": "2026-12-04",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 834200.0
+    },
+    {
+      "id": "demo-in-09",
+      "title": "Data Analyst",
+      "employer": "Example Company D",
+      "location": "Bengaluru",
+      "posted": "2026-12-03",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 853550.0
+    },
+    {
+      "id": "demo-in-10",
+      "title": "Data Analyst",
+      "employer": "Example Company E",
+      "location": "Bengaluru",
+      "posted": "2026-12-02",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 872900.0
+    },
+    {
+      "id": "demo-in-11",
+      "title": "Data Analyst",
+      "employer": "Example Company A",
+      "location": "Bengaluru",
+      "posted": "2026-12-01",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-12",
+      "title": "Data Analyst",
+      "employer": "Example Company B",
+      "location": "Bengaluru",
+      "posted": "2026-11-30",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 911600.0
+    },
+    {
+      "id": "demo-in-13",
+      "title": "Data Analyst",
+      "employer": "Example Company C",
+      "location": "Bengaluru",
+      "posted": "2026-11-29",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 930950.0
+    },
+    {
+      "id": "demo-in-14",
+      "title": "Data Analyst",
+      "employer": "Example Company D",
+      "location": "Bengaluru",
+      "posted": "2026-11-28",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 950300.0
+    },
+    {
+      "id": "demo-in-15",
+      "title": "Data Analyst",
+      "employer": "Example Company E",
+      "location": "Bengaluru",
+      "posted": "2026-11-27",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 969650.0
+    },
+    {
+      "id": "demo-in-16",
+      "title": "Data Analyst",
+      "employer": "Example Company A",
+      "location": "Bengaluru",
+      "posted": "2026-11-26",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-17",
+      "title": "Data Analyst",
+      "employer": "Example Company B",
+      "location": "Bengaluru",
+      "posted": "2026-11-25",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1008350.0
+    },
+    {
+      "id": "demo-in-18",
+      "title": "Data Analyst",
+      "employer": "Example Company C",
+      "location": "Bengaluru",
+      "posted": "2026-11-24",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-19",
+      "title": "Data Analyst",
+      "employer": "Example Company D",
+      "location": "Bengaluru",
+      "posted": "2026-11-23",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1047050.0
+    },
+    {
+      "id": "demo-in-20",
+      "title": "Data Analyst",
+      "employer": "Example Company E",
+      "location": "Bengaluru",
+      "posted": "2026-11-22",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1066400.0
+    },
+    {
+      "id": "demo-in-21",
+      "title": "Data Analyst",
+      "employer": "Example Company A",
+      "location": "Bengaluru",
+      "posted": "2026-11-21",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-22",
+      "title": "Data Analyst",
+      "employer": "Example Company B",
+      "location": "Bengaluru",
+      "posted": "2026-11-20",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1105100.0
+    },
+    {
+      "id": "demo-in-23",
+      "title": "Data Analyst",
+      "employer": "Example Company C",
+      "location": "Bengaluru",
+      "posted": "2026-11-19",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1124450.0
+    },
+    {
+      "id": "demo-in-24",
+      "title": "Data Analyst",
+      "employer": "Example Company D",
+      "location": "Bengaluru",
+      "posted": "2026-11-18",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1143800.0
+    },
+    {
+      "id": "demo-in-25",
+      "title": "Data Analyst",
+      "employer": "Example Company E",
+      "location": "Bengaluru",
+      "posted": "2026-11-17",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-26",
+      "title": "Data Analyst",
+      "employer": "Example Company A",
+      "location": "Bengaluru",
+      "posted": "2026-11-16",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-27",
+      "title": "Data Analyst",
+      "employer": "Example Company B",
+      "location": "Bengaluru",
+      "posted": "2026-11-15",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1201850.0
+    },
+    {
+      "id": "demo-in-28",
+      "title": "Data Analyst",
+      "employer": "Example Company C",
+      "location": "Bengaluru",
+      "posted": "2026-11-14",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1221200.0
+    },
+    {
+      "id": "demo-in-29",
+      "title": "Data Analyst",
+      "employer": "Example Company D",
+      "location": "Bengaluru",
+      "posted": "2026-11-13",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1240550.0
+    },
+    {
+      "id": "demo-in-30",
+      "title": "Data Analyst",
+      "employer": "Example Company E",
+      "location": "Bengaluru",
+      "posted": "2026-11-12",
+      "url": "",
+      "skills": [
+        "PostgreSQL",
+        "Power BI",
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": true,
+      "annual_salary_midpoint": 1259900.0
+    },
+    {
+      "id": "demo-in-31",
+      "title": "Data Analyst",
+      "employer": "Example Company A",
+      "location": "Bengaluru",
+      "posted": "2026-12-11",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Python",
+        "SQL"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    },
+    {
+      "id": "demo-in-32",
+      "title": "Data Analyst",
+      "employer": "Example Company B",
+      "location": "Bengaluru",
+      "posted": "2026-12-10",
+      "url": "",
+      "skills": [
+        "Excel",
+        "PostgreSQL",
+        "Power BI",
+        "SQL",
+        "Tableau"
+      ],
+      "discloses_pay": false,
+      "annual_salary_midpoint": null
+    }
+  ]
+}
